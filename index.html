@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Sharvi ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe8f1, #eee4ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: #333;
+}
+
+/* PAGE */
+
+.page {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* CARD */
+
+.card {
+    width: 90%;
+    max-width: 620px;
+    padding: 45px 30px;
+    background: rgba(255,255,255,0.72);
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(120,70,120,0.18);
+    backdrop-filter: blur(12px);
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEART */
+
+.heart {
+    font-size: 72px;
+    animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* TEXT */
+
+h1 {
+    color: #d94f83;
+    font-size: 44px;
+    margin: 15px 0;
+}
+
+h2 {
+    color: #c64b78;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.75;
+    margin-top: 12px;
+}
+
+/* BUTTON */
+
+button {
+    margin-top: 30px;
+    border: none;
+    background: #d94f83;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #c43e70;
+}
+
+/* SMALL TEXT */
+
+.from {
+    margin-top: 25px;
+    font-size: 15px;
+    color: #888;
+    font-style: italic;
+}
+
+/* ========================= */
+/* MEMORY POPUP */
+/* ========================= */
+
+.memory-box {
+    width: 100%;
+    max-width: 520px;
+}
+
+.memory-title {
+    color: #c64b78;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.memory-number {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 18px;
+}
+
+.memory-photo {
+    width: 100%;
+    max-height: 48vh;
+    object-fit: contain;
+    border-radius: 20px;
+    background: white;
+    padding: 8px;
+    box-shadow: 0 15px 40px rgba(120,70,120,0.25);
+
+    animation: photoPop 0.7s ease;
+}
+
+@keyframes photoPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.75) rotate(-4deg);
+    }
+
+    70% {
+        transform: scale(1.03) rotate(1deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.memory-caption {
+    margin-top: 18px;
+    font-size: 19px;
+    line-height: 1.5;
+    color: #555;
+    font-style: italic;
+
+    animation: captionAppear 0.9s ease;
+}
+
+@keyframes captionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<audio id="birthdaySong" src="birthday.mp3" loop></audio>
+
+
+<!-- ========================= -->
+<!-- PAGE 1 -->
+<!-- ========================= -->
+
+<section class="page active" id="page1">
+
+    <div class="card">
+
+        <div class="heart">❤️</div>
+
+        <h1>Hey Sharvi!</h1>
+
+        <p>
+            I made something for you...
+        </p>
+
+        <p>
+            And yes, technically this is your birthday gift. 😂
+        </p>
+
+        <button onclick="openGift()">
+            Open Your Gift 🎁
+        </button>
+
+        <button onclick="playMusic()">
+            🎵 Play Music
+        </button>
+
+        <div class="from">
+            — Arrjun
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- PAGE 2 -->
+<!-- ========================= -->
+
+<section class="page" id="page2">
+
+    <div class="card">
+
+        <div class="heart">🫶🏻</div>
+
+        <h2>Okay... you actually opened it 😭</h2>
+
+        <p>
+            Sooo... Happy Birthdayyy Sharvi! ❤️
+        </p>
+
+        <p>
+            Pata hai hum sirf 2 baar mile hain,
+            woh bhi properly nahi 😭
+            but somehow tu meri life ki ek bohot
+            special person ban gayi hai.
+        </p>
+
+        <button onclick="nextPage()">
+            There's more 👀
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- PAGE 3 -->
+<!-- ========================= -->
+
+<section class="page" id="page3">
+
+    <div class="card">
+
+        <div class="heart">💗</div>
+
+        <h2>One thing I want you to know...</h2>
+
+        <p>
+            Bas aise hi haste reh,
+            bakchodi karte reh,
+            aur apni cute si vibe kabhi mat badal. 😂❤️
+        </p>
+
+        <p>
+            I'm genuinely glad I met you.
+        </p>
+
+        <button onclick="memoriesPage()">
+            Some Memories 🫶🏻
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- MEMORY PAGE -->
+<!-- ========================= -->
+
+<section class="page" id="memoryPage">
+
+    <div class="card">
+
+        <div class="memory-box">
+
+            <div class="heart">📸</div>
+
+            <div class="memory-title">
+                Little Memories 🫶🏻
+            </div>
+
+            <div class="memory-number" id="memoryNumber">
+                Memory 1 of 4
+            </div>
+
+            <img
+                id="memoryImage"
+                class="memory-photo"
+                src="memories/chat1.png"
+                alt="Memory"
+            >
+
+            <div
+                id="memoryCaption"
+                class="memory-caption">
+                Yaad haina? 🥹❤️
+            </div>
+
+            <button onclick="nextMemory()">
+                Next Memory → 
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- PAGE 4 -->
+<!-- ========================= -->
+
+<section class="page" id="page4">
+
+    <div class="card">
+
+        <div class="heart">🎂</div>
+
+        <h1>Happy Birthday, Sharvi ❤️</h1>
+
+        <p>
+            Pata hai hum sirf 2 baar mile hain,
+            woh bhi properly nahi 😭
+            but somehow tu meri life ki ek bohot
+            special person ban gayi hai.
+        </p>
+
+        <p>
+            Bas aise hi haste reh, bakchodi karte reh
+            aur apni cute si vibe kabhi mat badal. 😂❤️
+        </p>
+
+        <p>
+            I'm genuinely glad I met you.
+        </p>
+
+        <p>
+            Aur haan, kisi din properly milenge...
+            sirf ek-doosre ko dekh ke nahi. 😂🫶🏻
+        </p>
+
+        <p style="margin-top:25px;">
+            Until then, this little website is your gift. ❤️
+        </p>
+
+        <div class="from">
+            — Arrjun 🫶🏻
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+/* ========================= */
+/* MUSIC */
+/* ========================= */
+
+function playMusic() {
+
+    const song = document.getElementById("birthdaySong");
+
+    song.play();
+
+}
+
+
+/* ========================= */
+/* PAGE 1 → PAGE 2 */
+/* ========================= */
+
+function openGift() {
+
+    document.getElementById("page1")
+        .classList.remove("active");
+
+    document.getElementById("page2")
+        .classList.add("active");
+
+    createHearts();
+
+}
+
+
+/* ========================= */
+/* PAGE 2 → PAGE 3 */
+/* ========================= */
+
+function nextPage() {
+
+    document.getElementById("page2")
+        .classList.remove("active");
+
+    document.getElementById("page3")
+        .classList.add("active");
+
+    createHearts();
+
+}
+
+
+/* ========================= */
+/* PAGE 3 → MEMORIES */
+/* ========================= */
+
+function memoriesPage() {
+
+    document.getElementById("page3")
+        .classList.remove("active");
+
+    document.getElementById("memoryPage")
+        .classList.add("active");
+
+    createHearts();
+
+}
+
+
+/* ========================= */
+/* MEMORIES */
+/* ========================= */
+
+let currentMemory = 1;
+
+const memoryImages = [
+    "memories/chat1.png",
+    "memories/chat2.png",
+    "memories/chat3.png",
+    "memories/chat4.png"
+];
+
+const memoryCaptions = [
+    "Yaad haina? 🥹❤️",
+
+    "Somehow, ek normal conversation bhi tere saath memory ban jaati hai. 😂❤️",
+
+    "Aur phir pata hi nahi chala kab itni saari random conversations ho gayi. 🫶🏻",
+
+    "Bas ye chats dekh ke realise hota hai ki time kitni jaldi nikal gaya. 😭❤️"
+];
+
+
+function nextMemory() {
+
+    if (currentMemory < 4) {
+
+        currentMemory++;
+
+        const image =
+            document.getElementById("memoryImage");
+
+        const caption =
+            document.getElementById("memoryCaption");
+
+        const number =
+            document.getElementById("memoryNumber");
+
+
+        /* restart animation */
+
+        image.style.animation = "none";
+        caption.style.animation = "none";
+
+        void image.offsetWidth;
+        void caption.offsetWidth;
+
+
+        image.src =
+            memoryImages[currentMemory - 1];
+
+        caption.innerHTML =
+            memoryCaptions[currentMemory - 1];
+
+        number.innerHTML =
+            "Memory " + currentMemory + " of 4";
+
+
+        image.style.animation =
+            "photoPop 0.7s ease";
+
+        caption.style.animation =
+            "captionAppear 0.9s ease";
+
+
+        createHearts();
+
+    }
+
+    else {
+
+        document.getElementById("memoryPage")
+            .classList.remove("active");
+
+        document.getElementById("page4")
+            .classList.add("active");
+
+        createHearts();
+
+    }
+
+}
+
+
+/* ========================= */
+/* FLOATING HEARTS */
+/* ========================= */
+
+function createHearts() {
+
+    for (let i = 0; i < 12; i++) {
+
+        let heart =
+            document.createElement("div");
+
+        heart.className =
+            "floating-heart";
+
+        let emojis = [
+            "❤️",
+            "💕",
+            "💗",
+            "🫶🏻",
+            "✨"
+        ];
+
+        heart.innerHTML =
+            emojis[
+                Math.floor(
+                    Math.random() * emojis.length
+                )
+            ];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
